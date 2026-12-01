@@ -252,9 +252,26 @@ window.GLPI_DEMOS = {
     { mot: "Ticket", def: "Une demande ou un incident déclaré par un utilisateur, suivi jusqu'à sa résolution." }
   ],
 
+  /* Retour automatique à l'accueil (écran de stand)
+     Si plus personne ne touche l'écran, ou si l'onglet a été quitté, le site
+     revient tout seul à l'accueil pour le visiteur suivant.
+     inactivite    : secondes sans aucune action avant le retour.
+                     0 = fonction désactivée.
+     avertissement : pendant une démo ou la visite guidée, secondes de compte
+                     à rebours « Vous êtes toujours là ? » avant le retour.
+                     Sur l'accueil, le retour se fait sans avertissement.
+     onglet        : si l'onglet ou la fenêtre reste caché plus de ce nombre
+                     de secondes, le site est remis à zéro au retour. */
+  retourAccueil: {
+    inactivite: 120,
+    avertissement: 20,
+    onglet: 30
+  },
+
   /* Bloc « Alors, conquis ? » (avant le pied de page)
-     Deux cartes, chacune avec un bouton et un QR code (pour ouvrir le lien
-     sur un téléphone). Les QR codes sont des images dans assets/qr/ :
+     Deux cartes avec un QR code chacune, sans lien cliquable (la page sert
+     d'écran de stand et ne doit jamais être quittée). « lien » rappelle
+     l'adresse encodée dans le QR code ; les QR codes sont dans assets/qr/ :
      SI VOUS CHANGEZ UNE ADRESSE, REFAITES LE QR CODE (voir LISEZMOI.md).
      Pour retirer une carte, videz son « lien ». */
   conquis: {
@@ -281,7 +298,7 @@ window.GLPI_DEMOS = {
      EN ATTENTE : glpi-project.org refuse pour l'instant d'être affiché dans
      une autre page (réglage serveur à faire par l'administrateur). Une fois
      ce réglage fait, recollez ce code entre les accents graves de « iframe » :
-     <iframe width="100%" height="100%" scrolling="no" frameborder="0" src="https://www.glpi-project.org/?mailpoet_form_iframe=1" class="mailpoet_form_iframe" id="mailpoet_form_iframe" vspace="0" tabindex="0" onload="var _this = this; window.addEventListener('message', function(e) {if(e.data.MailPoetIframeHeight){_this.style.height = e.data.MailPoetIframeHeight;}})" marginwidth="0" marginheight="0" hspace="0" allowtransparency="true"></iframeC:\Users\aguern\Documents\demo\demos.js>
+     <iframe width="100%" height="100%" scrolling="no" frameborder="0" src="https://www.glpi-project.org/?mailpoet_form_iframe=1" class="mailpoet_form_iframe" id="mailpoet_form_iframe" vspace="0" tabindex="0" onload="var _this = this; window.addEventListener('message', function(e) {if(e.data.MailPoetIframeHeight){_this.style.height = e.data.MailPoetIframeHeight;}})" marginwidth="0" marginheight="0" hspace="0" allowtransparency="true"></iframe>
   */
   newsletter: {
     iframe: `<iframe width="100%" height="100%" scrolling="no" frameborder="0" src="https://www.glpi-project.org/?mailpoet_form_iframe=1" class="mailpoet_form_iframe" id="mailpoet_form_iframe" vspace="0" tabindex="0" onload="var _this = this; window.addEventListener('message', function(e) {if(e.data.MailPoetIframeHeight){_this.style.height = e.data.MailPoetIframeHeight;}})" marginwidth="0" marginheight="0" hspace="0" allowtransparency="true"></iframe>`,

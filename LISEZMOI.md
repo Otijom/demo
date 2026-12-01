@@ -48,11 +48,11 @@ Sous les démos, un encart à part présente des **plugins** : des fonctions qui
 
 ## Bloc « Alors, conquis ? »
 
-Juste avant le pied de page, deux cartes invitent à passer à l'action : l'essai gratuit de 45 jours sur une instance GLPI Cloud, et la page des tarifs. Sur ordinateur, chaque carte n'affiche qu'un QR code, sans bouton : le visiteur scanne avec son téléphone et l'écran ne quitte jamais l'espace démo (utile sur un stand). Sur téléphone, c'est l'inverse : le QR code est masqué et un bouton ouvre le lien.
+Juste avant le pied de page, deux cartes invitent à passer à l'action : l'essai gratuit de 45 jours sur une instance GLPI Cloud, et la page des tarifs. Chaque carte n'affiche qu'un QR code, sans bouton ni lien, sur ordinateur comme sur téléphone : le visiteur scanne avec son téléphone et l'écran ne quitte jamais l'espace démo (utile sur un stand).
 
 - Les adresses se changent dans `demos.js`, rubrique `conquis` (`essai.lien` et `tarifs.lien`).
 - **Si vous changez une adresse, refaites le QR code correspondant**, sinon il continuera de pointer vers l'ancienne. N'importe quel générateur de QR code fait l'affaire : exportez en SVG (ou PNG), déposez le fichier dans `assets/qr/` et indiquez son chemin dans `qr`. Scannez-le avec un téléphone pour vérifier avant de publier.
-- Pour retirer une carte, videz son `lien`. Les deux vides : le bloc et son étape dans la visite guidée sont masqués.
+- `lien` sert de mémo de l'adresse encodée dans le QR code (il n'est pas cliquable). Pour retirer une carte, videz son `lien` ou son `qr`. Les deux vides : le bloc et son étape dans la visite guidée sont masqués.
 - Les textes des cartes se modifient dans `index.html` (cherchez « Alors, conquis »).
 
 ## Newsletter (MailPoet)
@@ -80,6 +80,19 @@ Lien direct pour lancer la visite : `…/glpi-demos/#aide`.
 Pour attirer l'œil des nouveaux venus, le bouton « Comment ça fonctionne ? » fait un petit mouvement 3 secondes après l'arrivée, puis toutes les minutes. Il s'arrête dès que le visiteur a lancé la visite une fois, et ne recommence pas à ses visites suivantes (mémorisé dans son navigateur).
 Pour changer le rythme, modifiez `ATTENTION_INTERVALLE` dans `index.html` (en millisecondes : 60000 = 1 minute).
 
+## Retour automatique à l'accueil
+
+L'espace démo sert d'écran de stand : quand un visiteur s'en va en pleine démo, le site revient tout seul à l'accueil pour le suivant.
+
+- **Pendant une démo ou la visite guidée** : après 2 minutes sans aucune action, une fenêtre « Vous êtes toujours là ? » affiche un compte à rebours de 20 secondes. « Je continue » (ou un clic sur la fenêtre, ou Échap) reprend la démo ; sinon, retour à l'accueil.
+- **Sur l'accueil** : après 2 minutes sans action, la page remonte en haut, les filtres et la recherche sont remis à zéro, sans avertissement.
+- **Onglet ou fenêtre quitté** : si l'onglet reste caché plus de 30 secondes, le site est remis à zéro dès qu'on y revient.
+- À chaque retour, le bouton « Comment ça fonctionne ? » se remet à bouger toutes les minutes pour le visiteur suivant.
+
+Les durées se règlent dans `demos.js`, rubrique `retourAccueil` (en secondes). `inactivite: 0` désactive la fonction.
+
+Bon à savoir : les clics faits à l'intérieur d'une démo Arcade sont bien comptés comme des actions. Un visiteur qui lit longtemps une étape sans cliquer ni bouger la souris verra le compte à rebours, et un clic suffit pour continuer.
+
 ## Lien direct vers une démo
 
 `https://votre-site/index.html#demo-affecter-profil-groupe` ouvre directement le lecteur sur cette démo (pratique dans un mail ou une présentation).
@@ -92,4 +105,4 @@ Le fichier s'ouvre aussi en double-cliquant sur `index.html`, mais certains navi
 ## Bon à savoir
 
 - Les polices Poppins (titres) et Open Sans (textes) sont chargées depuis Google Fonts.
-- L'espace démo sert aussi d'écran de stand : il ne contient volontairement aucun lien qui fasse quitter la page (pied de page sans lien externe, pas de lien « ouvrir dans un nouvel onglet » sous les démos, QR codes sans bouton sur ordinateur).
+- L'espace démo sert aussi d'écran de stand : il ne contient volontairement aucun lien qui fasse quitter la page (pied de page sans lien externe, pas de lien « ouvrir dans un nouvel onglet » sous les démos, QR codes sans bouton).

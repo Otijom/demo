@@ -181,6 +181,16 @@ dl.termes { margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap
 .terme.eclaire { box-shadow: 0 0 0 3px var(--violet); }
 @media (max-width: 860px) { .lexique-grille { grid-template-columns: 1fr; } .lexique-grille > img { display: none; } dl.termes { grid-template-columns: 1fr; } }
 
+/* ---------- Retour automatique à l'accueil ---------- */
+.retour-calque { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; padding: 20px; background: rgba(30, 43, 98, .72); backdrop-filter: blur(3px); }
+.retour-carte { width: min(440px, 100%); background: var(--blanc); color: var(--texte); border-radius: var(--rayon); padding: 32px 30px 28px; text-align: center; box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .5); }
+.retour-compte { width: 88px; height: 88px; margin: 0 auto 18px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-titre); font-weight: 700; font-size: 34px; color: var(--bleu-fonce); background: conic-gradient(var(--bleu) var(--reste, 100%), var(--bleu-ciel) 0); position: relative; }
+.retour-compte::before { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: var(--blanc); }
+.retour-compte span { position: relative; }
+.retour-carte h2 { font-size: 26px; font-weight: 700; margin: 0 0 8px; }
+.retour-carte p { margin: 0 0 24px; color: var(--texte-doux); font-size: 16px; }
+.retour-boutons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
 /* ---------- Alors, conquis ? ---------- */
 .conquis-zone { background: var(--bleu-fonce); color: var(--blanc); position: relative; overflow: hidden; }
 .conquis-zone[hidden], .conquis-carte[hidden] { display: none; }
@@ -918,10 +928,92 @@ dialog.lecteur::backdrop { background: rgba(20, 28, 66, .72); backdrop-filter: b
     b.classList.remove("attention"); void b.offsetWidth; b.classList.add("attention");
     setTimeout(() => b.classList.remove("attention"), 3000);
   }
-  if (!visiteFaite) { setTimeout(secouerAide, 3000); setInterval(secouerAide, ATTENTION_INTERVALLE); }
+  setTimeout(secouerAide, 3000); setInterval(secouerAide, ATTENTION_INTERVALLE);
   function noterVisite() { visiteFaite = true; try { localStorage.setItem(CLE_VISITE, "1"); } catch (e) {} }
   $("btnAide").addEventListener("click", noterVisite);
   $("lienAide").addEventListener("click", noterVisite);
+
+  /* Retour automatique à l'accueil (écran de stand) : réglages dans demos.js > retourAccueil.
+     Sans action pendant « inactivite » secondes, le site revient à l'accueil :
+     avec un compte à rebours si une démo ou la visite guidée est ouverte, sans prévenir sinon.
+     Si l'onglet est resté caché plus de « onglet » secondes, remise à zéro immédiate au retour. */
+  const RA = Object.assign({ inactivite: 120, avertissement: 20, onglet: 30 }, C.retourAccueil || {});
+  let derniereAction = Date.now(), cacheDepuis = 0, rCalque = null, rFin = 0;
+  function activite() {
+    if (rCalque) return;  /* pendant le compte à rebours, seul un clic sur la carte compte */
+    derniereAction = Date.now();
+  }
+  function remiseAZero() {
+    fermerAvertissement();
+    if (vIndex >= 0) terminerVisite();
+    if (dlg.open) fermer();
+    else if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+    filtre = "tout"; requete = ""; $("champRecherche").value = "";
+    renderPuces(); renderTuiles();
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    window.scrollTo({ top: 0, behavior: "instant" });
+    /* le visiteur suivant revoit le bouton « Comment ça fonctionne ? » s'agiter */
+    visiteFaite = false; try { localStorage.removeItem(CLE_VISITE); } catch (e) {}
+    derniereAction = Date.now();
+  }
+  function ouvrirAvertissement() {
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+    rFin = Date.now() + RA.avertissement * 1000;
+    rCalque = document.createElement("div");
+    rCalque.className = "retour-calque";
+    rCalque.innerHTML = '<div class="retour-carte" role="alertdialog" aria-labelledby="raTitre" aria-describedby="raTexte">' +
+      '<div class="retour-compte"><span></span></div><h2 id="raTitre">Vous êtes toujours là ?</h2>' +
+      '<p id="raTexte">Sans action de votre part, l\'espace démo revient à l\'accueil pour le visiteur suivant.</p>' +
+      '<div class="retour-boutons"><button type="button" class="btn btn-jaune" data-ra="continuer">Je continue</button>' +
+      '<button type="button" class="btn btn-clair" data-ra="accueil">Revenir à l\'accueil</button></div></div>';
+    rCalque.addEventListener("click", e => {
+      const b = e.target.closest("[data-ra]");
+      if (b && b.dataset.ra === "accueil") remiseAZero(); else continuer();
+    });
+    rCalque.addEventListener("keydown", e => { if (e.key === "Escape") { e.preventDefault(); continuer(); } });
+    (dlg.open ? dlg : document.body).appendChild(rCalque);  /* dans la fenêtre de démo si elle est ouverte, pour rester au-dessus */
+    rCalque.querySelector("[data-ra=continuer]").focus({ preventScroll: true });
+    majCompte();
+  }
+  function continuer() { fermerAvertissement(); derniereAction = Date.now(); }
+  function fermerAvertissement() { if (rCalque) { rCalque.remove(); rCalque = null; } }
+  function majCompte() {
+    if (!rCalque) return;
+    const reste = Math.max(0, rFin - Date.now());
+    rCalque.querySelector(".retour-compte span").textContent = Math.ceil(reste / 1000);
+    rCalque.querySelector(".retour-compte").style.setProperty("--reste", (reste / (RA.avertissement * 1000) * 100) + "%");
+    if (reste <= 0) remiseAZero();
+  }
+  function rienAModifier() {
+    return window.scrollY < 40 && filtre === "tout" && !requete && !location.hash && !visiteFaite;
+  }
+  if (RA.inactivite > 0) {
+    ["pointerdown", "pointermove", "keydown", "wheel", "touchstart", "input"].forEach(t =>
+      document.addEventListener(t, activite, { capture: true, passive: true }));
+    /* Les clics à l'intérieur de la démo Arcade ne remontent pas jusqu'à la page :
+       quand le visiteur clique dans la démo, la page perd le focus ; on compte ce clic,
+       puis on reprend discrètement le focus pour détecter le clic suivant. */
+    window.addEventListener("blur", () => setTimeout(() => {
+      const f = document.activeElement;
+      if (f && f.tagName === "IFRAME") {
+        activite();
+        setTimeout(() => { if (document.activeElement === f) { const c = $("cadre"); c.tabIndex = -1; c.focus({ preventScroll: true }); } }, 600);
+      }
+    }, 0));
+    window.addEventListener("message", e => { if (/(^|\.)arcade\.software$/.test(new URL(e.origin || "null", location.href).hostname || "")) activite(); });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) { cacheDepuis = Date.now(); return; }
+      if (cacheDepuis && Date.now() - cacheDepuis >= RA.onglet * 1000) remiseAZero();
+      cacheDepuis = 0; derniereAction = Date.now();
+    });
+    setInterval(() => {
+      if (document.hidden) return;
+      if (rCalque) { majCompte(); return; }
+      if (Date.now() - derniereAction < RA.inactivite * 1000) return;
+      if (dlg.open || vIndex >= 0) { if (RA.avertissement > 0) ouvrirAvertissement(); else remiseAZero(); }
+      else { if (!rienAModifier()) remiseAZero(); derniereAction = Date.now(); }
+    }, 1000);
+  }
 
   /* Lien direct : …/index.html#demo-affecter-profil-groupe */
   function routeHash() {
