@@ -53,7 +53,7 @@ window.GLPI_DEMOS = {
     {
       id: "decouvrir-interface",
       arcade: "https://app.arcade.software/share/sI8bRiItjZ8bNKrn6KBM",
-      arcade_en: "",
+      arcade_en: "https://app.arcade.software/share/vZgKR59tRRzabtjZ9Xsv",
       titre: "Découvrir l'interface de GLPI",
       titre_en: "Discover the GLPI interface",
       categorie: "premiers-pas",
@@ -68,7 +68,7 @@ window.GLPI_DEMOS = {
     {
       id: "creer-ticket",
       arcade: "https://app.arcade.software/share/oEmhKao3Trge2qrCjErQ",
-      arcade_en: "",
+      arcade_en: "https://app.arcade.software/share/Z2SE68M1xGvYGL5HvLW0",
       titre: "Déclarer un incident avec un ticket",
       titre_en: "Report an incident with a ticket",
       categorie: "assistance",
@@ -128,7 +128,7 @@ window.GLPI_DEMOS = {
     {
       id: "sla",
       arcade: "https://app.arcade.software/share/4lMIB1jaFCbmulTX0QF4",
-      arcade_en: "",
+      arcade_en: "https://app.arcade.software/share/C7cqImYyxmUHfhCNSMWo",
       titre: "Garantir les délais avec les SLA",
       titre_en: "Guarantee response times with SLAs",
       categorie: "assistance",
@@ -254,7 +254,7 @@ window.GLPI_DEMOS = {
     {
       id: "plugin-glpi-carbon",
       arcade: "https://app.arcade.software/share/BLe1vcEqqUlwkvV8znum",
-      arcade_en: "",
+      arcade_en: "https://app.arcade.software/share/dJoPywJ401iT57NE1uWQ",
       titre: "Mesurer l’empreinte carbone du parc avec GLPI Carbon",
       titre_en: "Measure your assets’ carbon footprint with GLPI Carbon",
       duree: "2 min",
