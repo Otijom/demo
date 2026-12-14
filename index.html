@@ -233,6 +233,11 @@ dl.termes { margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap
 .btn-aide:hover { background: #2a3a80; }
 /* Petit mouvement pour attirer l'œil des nouveaux visiteurs (rejoué toutes les minutes) */
 .btn-aide { position: relative; }
+/* Sélecteur de langue FR / EN */
+.langue { display: inline-flex; margin-left: 8px; padding: 3px; border-radius: 999px; background: var(--bleu-ciel); }
+.langue button { border: 0; background: transparent; color: var(--bleu-fonce); font-family: var(--font-titre); font-weight: 600; font-size: 13px; letter-spacing: .02em; min-width: 40px; height: 32px; padding: 0 10px; border-radius: 999px; cursor: pointer; }
+.langue button[aria-pressed="true"] { background: var(--bleu-fonce); color: var(--blanc); }
+.langue button:focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; }
 .btn-aide.attention { animation: aide-saut 1.4s ease-in-out; }
 .btn-aide.attention .rond { animation: aide-balance 1.4s ease-in-out; }
 .btn-aide.attention::after { content: ""; position: absolute; inset: 0; border-radius: 999px; animation: aide-onde 1.4s ease-out 2; pointer-events: none; }
@@ -347,17 +352,18 @@ dialog.lecteur::backdrop { background: rgba(20, 28, 66, .72); backdrop-filter: b
 
 <header class="entete">
   <div class="wrap">
-    <a class="marque" href="#haut" aria-label="GLPI, retour en haut">
+    <a class="marque" href="#haut" aria-label="GLPI, retour en haut" data-i18n-attr="aria-label:marque.aria">
       <img src="assets/logo-glpi.svg" alt="GLPI">
-      <span>Démos interactives</span>
+      <span data-i18n="marque">Démos interactives</span>
     </a>
-    <nav class="nav" aria-label="Navigation principale">
-      <a href="#demos">Les démos</a>
+    <nav class="nav" aria-label="Navigation principale" data-i18n-attr="aria-label:nav.aria">
+      <a href="#demos" data-i18n="nav.demos">Les démos</a>
       <a href="#plugins" id="navPlugins" hidden>Plugins</a>
-      <a href="#parcours">Parcours</a>
-      <a href="#lexique">Lexique</a>
+      <a href="#parcours" data-i18n="nav.parcours">Parcours</a>
+      <a href="#lexique" data-i18n="nav.lexique">Lexique</a>
       <a href="#newsletter" id="navNewsletter">Newsletter</a>
-      <button class="btn-aide" id="btnAide" type="button" aria-haspopup="dialog"><span class="rond" aria-hidden="true">?</span><span class="txt">Comment ça fonctionne ?</span></button>
+      <button class="btn-aide" id="btnAide" type="button" aria-haspopup="dialog"><span class="rond" aria-hidden="true">?</span><span class="txt" data-i18n="aide">Comment ça fonctionne ?</span></button>
+      <div class="langue" id="langue" role="group" aria-label="Langue / Language"><button type="button" data-lang="fr" lang="fr" aria-pressed="true" title="Français">FR</button><button type="button" data-lang="en" lang="en" aria-pressed="false" title="English">EN</button></div>
     </nav>
   </div>
 </header>
@@ -366,21 +372,21 @@ dialog.lecteur::backdrop { background: rgba(20, 28, 66, .72); backdrop-filter: b
   <section class="accueil">
     <div class="wrap">
       <div>
-        <p class="surtitre">Visite guidée de GLPI</p>
-        <h1>Découvrez GLPI, <span class="surligne">pas à pas</span></h1>
-        <p class="chapo">Des démonstrations interactives de quelques minutes pour comprendre comment GLPI aide les équipes informatiques à gérer les demandes, le matériel et les utilisateurs. Aucun compte, aucune installation : cliquez et laissez-vous guider.</p>
+        <p class="surtitre" data-i18n="surtitre">Visite guidée de GLPI</p>
+        <h1 data-i18n="h1">Découvrez GLPI, <span class="surligne">pas à pas</span></h1>
+        <p class="chapo" data-i18n="chapo">Des démonstrations interactives de quelques minutes pour comprendre comment GLPI aide les équipes informatiques à gérer les demandes, le matériel et les utilisateurs. Aucun compte, aucune installation : cliquez et laissez-vous guider.</p>
         <div class="actions">
           <button class="btn btn-jaune" id="btnDebuter" type="button">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L8 4.64A1 1 0 0 0 6.5 5.5z"/></svg>
-            Lancer la première démo
+            <span data-i18n="debuter">Lancer la première démo</span>
           </button>
-          <a class="btn btn-contour" href="#parcours">Choisir un parcours</a>
+          <a class="btn btn-contour" href="#parcours" data-i18n="choisir">Choisir un parcours</a>
         </div>
-        <button class="lien-aide" id="lienAide" type="button" aria-haspopup="dialog">Première visite ? Suivez la visite guidée de l'espace démo</button>
+        <button class="lien-aide" id="lienAide" type="button" aria-haspopup="dialog" data-i18n="lienAide">Première visite ? Suivez la visite guidée de l'espace démo</button>
         <div class="faits">
-          <span><b id="nbDemos">0</b>démos</span>
-          <span><b>2–3</b>min chacune</span>
-          <span><b>0</b>installation</span>
+          <span><b id="nbDemos">0</b><span data-i18n="faits.demos">démos</span></span>
+          <span><b>2–3</b><span data-i18n="faits.min">min chacune</span></span>
+          <span><b>0</b><span data-i18n="faits.install">installation</span></span>
         </div>
       </div>
       <div class="accueil-visuel">
@@ -390,11 +396,11 @@ dialog.lecteur::backdrop { background: rgba(20, 28, 66, .72); backdrop-filter: b
     </div>
   </section>
 
-  <section class="mode" aria-label="Comment ça marche">
+  <section class="mode" aria-label="Comment ça marche" data-i18n-attr="aria-label:mode.aria">
     <div class="wrap">
-      <div class="etape"><span class="num">1</span><div><h3>Choisissez un sujet</h3><p>Chaque tuile présente une tâche courante dans GLPI.</p></div></div>
-      <div class="etape"><span class="num">2</span><div><h3>Suivez les points lumineux</h3><p>Cliquez sur les zones qui clignotent pour avancer dans la démo.</p></div></div>
-      <div class="etape"><span class="num">3</span><div><h3>Avancez à votre rythme</h3><p>Revenez en arrière ou passez à la démo suivante quand vous voulez.</p></div></div>
+      <div class="etape"><span class="num">1</span><div><h3 data-i18n="mode.1t">Choisissez un sujet</h3><p data-i18n="mode.1p">Chaque tuile présente une tâche courante dans GLPI.</p></div></div>
+      <div class="etape"><span class="num">2</span><div><h3 data-i18n="mode.2t">Suivez les points lumineux</h3><p data-i18n="mode.2p">Cliquez sur les zones qui clignotent pour avancer dans la démo.</p></div></div>
+      <div class="etape"><span class="num">3</span><div><h3 data-i18n="mode.3t">Avancez à votre rythme</h3><p data-i18n="mode.3p">Revenez en arrière ou passez à la démo suivante quand vous voulez.</p></div></div>
     </div>
   </section>
 
@@ -402,15 +408,15 @@ dialog.lecteur::backdrop { background: rgba(20, 28, 66, .72); backdrop-filter: b
     <div class="wrap">
       <div class="titre-section">
         <div>
-          <h2>Toutes les démos</h2>
-          <p>Filtrez par thème ou cherchez une tâche précise.</p>
+          <h2 data-i18n="demos.h2">Toutes les démos</h2>
+          <p data-i18n="demos.p">Filtrez par thème ou cherchez une tâche précise.</p>
         </div>
       </div>
       <div class="outils">
-        <div class="puces" id="puces" role="group" aria-label="Filtrer par thème"></div>
+        <div class="puces" id="puces" role="group" aria-label="Filtrer par thème" data-i18n-attr="aria-label:puces.aria"></div>
         <label class="recherche" for="champRecherche">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="champRecherche" type="search" placeholder="Rechercher : ticket, utilisateur…" aria-label="Rechercher une démo">
+          <input id="champRecherche" type="search" placeholder="Rechercher : ticket, utilisateur…" aria-label="Rechercher une démo" data-i18n-attr="placeholder:recherche.ph|aria-label:recherche.aria">
         </label>
       </div>
       <div class="grille" id="grille"></div>
@@ -421,9 +427,9 @@ dialog.lecteur::backdrop { background: rgba(20, 28, 66, .72); backdrop-filter: b
     <div class="wrap">
       <div class="plugins-intro">
         <div>
-          <span class="badge-plugin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></svg>Plugins : non inclus dans GLPI de base</span>
-          <h2>Allez plus loin avec les plugins</h2>
-          <p>Les démos de cet encart ne montrent pas des fonctions incluses dans GLPI. Elles présentent des <b>plugins</b> : des extensions que l’on installe en plus, pour ajouter de nouvelles possibilités.</p>
+          <span class="badge-plugin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></svg><span data-i18n="plugins.badge">Plugins : non inclus dans GLPI de base</span></span>
+          <h2 data-i18n="plugins.h2">Allez plus loin avec les plugins</h2>
+          <p data-i18n="plugins.p">Les démos de cet encart ne montrent pas des fonctions incluses dans GLPI. Elles présentent des <b>plugins</b> : des extensions que l’on installe en plus, pour ajouter de nouvelles possibilités.</p>
         </div>
         <img src="assets/img/ordinateur-ajout.webp" alt="">
       </div>
@@ -436,8 +442,8 @@ dialog.lecteur::backdrop { background: rgba(20, 28, 66, .72); backdrop-filter: b
     <div class="wrap">
       <div class="titre-section">
         <div>
-          <h2>Par où commencer ?</h2>
-          <p>Des enchaînements de démos selon votre rôle. Les boutons « Suivante » du lecteur suivent l'ordre du parcours.</p>
+          <h2 data-i18n="parcours.h2">Par où commencer ?</h2>
+          <p data-i18n="parcours.p">Des enchaînements de démos selon votre rôle. Les boutons « Suivante » du lecteur suivent l'ordre du parcours.</p>
         </div>
       </div>
       <div class="parcours-grille" id="parcoursGrille"></div>
@@ -449,8 +455,8 @@ dialog.lecteur::backdrop { background: rgba(20, 28, 66, .72); backdrop-filter: b
     <div class="wrap">
       <div class="titre-section">
         <div>
-          <h2>Les mots de GLPI</h2>
-          <p>Les quelques termes à connaître pour suivre les démos sans se perdre.</p>
+          <h2 data-i18n="lexique.h2">Les mots de GLPI</h2>
+          <p data-i18n="lexique.p">Les quelques termes à connaître pour suivre les démos sans se perdre.</p>
         </div>
       </div>
       <div class="lexique-grille">
@@ -463,25 +469,25 @@ dialog.lecteur::backdrop { background: rgba(20, 28, 66, .72); backdrop-filter: b
     <img class="deco-crochet" src="assets/brush/crochet-bleu.svg" alt="">
     <div class="wrap">
       <div class="conquis-entete">
-        <h2>Alors, conquis ?</h2>
-        <p>Passez de la démo à la pratique : scannez un QR code pour tester GLPI sur votre propre instance, ou découvrir les offres pour votre organisation.</p>
+        <h2 data-i18n="conquis.h2">Alors, conquis ?</h2>
+        <p data-i18n="conquis.p">Passez de la démo à la pratique : scannez un QR code pour tester GLPI sur votre propre instance, ou découvrir les offres pour votre organisation.</p>
       </div>
       <div class="conquis-cartes">
         <article class="conquis-carte" id="conquisEssai" hidden>
           <div>
-            <span class="badge">Gratuit pendant 45 jours</span>
-            <h3>Essayez GLPI dans le cloud</h3>
-            <p>Créez votre propre instance GLPI hébergée et testez-la avec vos données, sans rien installer.</p>
+            <span class="badge" data-i18n="essai.badge">Gratuit pendant 45 jours</span>
+            <h3 data-i18n="essai.h3">Essayez GLPI dans le cloud</h3>
+            <p data-i18n="essai.p">Créez votre propre instance GLPI hébergée et testez-la avec vos données, sans rien installer.</p>
           </div>
-          <figure class="qr"><img alt="QR code vers l'inscription à l'essai gratuit GLPI Cloud" width="168" height="168"><figcaption>Scannez avec votre téléphone</figcaption></figure>
+          <figure class="qr"><img alt="QR code vers l'inscription à l'essai gratuit GLPI Cloud" width="168" height="168" data-i18n-attr="alt:essai.alt"><figcaption data-i18n="scan">Scannez avec votre téléphone</figcaption></figure>
         </article>
         <article class="conquis-carte" id="conquisTarifs" hidden>
           <div>
-            <span class="badge neutre">Offres GLPI Network</span>
-            <h3>Choisissez votre offre</h3>
-            <p>Comparez les offres GLPI Network et trouvez celle qui correspond à votre organisation.</p>
+            <span class="badge neutre" data-i18n="tarifs.badge">Offres GLPI Network</span>
+            <h3 data-i18n="tarifs.h3">Choisissez votre offre</h3>
+            <p data-i18n="tarifs.p">Comparez les offres GLPI Network et trouvez celle qui correspond à votre organisation.</p>
           </div>
-          <figure class="qr"><img alt="QR code vers la page des tarifs GLPI" width="168" height="168"><figcaption>Scannez avec votre téléphone</figcaption></figure>
+          <figure class="qr"><img alt="QR code vers la page des tarifs GLPI" width="168" height="168" data-i18n-attr="alt:tarifs.alt"><figcaption data-i18n="scan">Scannez avec votre téléphone</figcaption></figure>
         </article>
       </div>
     </div>
@@ -491,20 +497,20 @@ dialog.lecteur::backdrop { background: rgba(20, 28, 66, .72); backdrop-filter: b
       <div class="newsletter-texte">
         <img src="assets/img/newsletter.webp" alt="">
         <div>
-          <h2>Restez au courant des nouveautés GLPI</h2>
-          <p>Recevez la newsletter GLPI pour suivre l'actualité du logiciel, sans rien rater.</p>
+          <h2 data-i18n="nl.h2">Restez au courant des nouveautés GLPI</h2>
+          <p data-i18n="nl.p">Recevez la newsletter GLPI pour suivre l'actualité du logiciel, sans rien rater.</p>
           <ul>
-            <li>Les nouvelles versions et fonctionnalités</li>
-            <li>Les nouvelles démos dès leur mise en ligne</li>
-            <li>Les webinars et événements à venir</li>
+            <li data-i18n="nl.li1">Les nouvelles versions et fonctionnalités</li>
+            <li data-i18n="nl.li2">Les nouvelles démos dès leur mise en ligne</li>
+            <li data-i18n="nl.li3">Les webinars et événements à venir</li>
           </ul>
         </div>
       </div>
       <div class="newsletter-carte">
-        <h3>S'abonner à la newsletter</h3>
+        <h3 data-i18n="nl.h3">S'abonner à la newsletter</h3>
         <p class="sous" id="nlSous">Désinscription possible à tout moment.</p>
         <div id="nlFormulaire"></div>
-        <a class="btn btn-fonce" id="nlLien" href="#" target="_blank" rel="noopener" hidden>S'inscrire à la newsletter ↗</a>
+        <a class="btn btn-fonce" id="nlLien" href="#" target="_blank" rel="noopener" hidden data-i18n="nl.lien">S'inscrire à la newsletter ↗</a>
       </div>
     </div>
   </section>
@@ -513,9 +519,9 @@ dialog.lecteur::backdrop { background: rgba(20, 28, 66, .72); backdrop-filter: b
 <footer class="pied">
   <div class="wrap">
     <img src="assets/logo-glpi-blanc.svg" alt="GLPI">
-    <p>GLPI, développé par Teclib'</p>
+    <p data-i18n="pied">GLPI, développé par Teclib'</p>
     <div class="liens">
-      <a href="#demos">Revoir les démos</a>
+      <a href="#demos" data-i18n="pied.revoir">Revoir les démos</a>
     </div>
   </div>
 </footer>
@@ -526,11 +532,11 @@ dialog.lecteur::backdrop { background: rgba(20, 28, 66, .72); backdrop-filter: b
       <div class="fil" id="lecteurFil"></div>
       <h2 id="lecteurTitre"></h2>
     </div>
-    <button class="btn-plein" id="btnPleinEcran" type="button" aria-label="Afficher la démo en plein écran" title="Afficher la démo en plein écran (Échap pour revenir)">
+    <button class="btn-plein" id="btnPleinEcran" type="button" aria-label="Afficher la démo en plein écran" title="Afficher la démo en plein écran (Échap pour revenir)" data-i18n-attr="aria-label:plein.aria|title:plein.title">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
-      <span class="txt">Plein écran</span>
+      <span class="txt" data-i18n="plein">Plein écran</span>
     </button>
-    <button class="icone-btn" id="btnFermer" type="button" aria-label="Fermer la démo">
+    <button class="icone-btn" id="btnFermer" type="button" aria-label="Fermer la démo" data-i18n-attr="aria-label:fermer.aria">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
   </div>
@@ -540,20 +546,20 @@ dialog.lecteur::backdrop { background: rgba(20, 28, 66, .72); backdrop-filter: b
       <div class="secours" id="secours"></div>
     </div>
     <aside class="panneau">
-      <p class="note-plugin" id="lecteurPlugin" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></svg><span><b>Plugin</b> : cette fonction n’est pas incluse dans GLPI de base. Elle s’ajoute en installant une extension.</span></p>
+      <p class="note-plugin" id="lecteurPlugin" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></svg><span data-i18n="lecteur.plugin"><b>Plugin</b> : cette fonction n’est pas incluse dans GLPI de base. Elle s’ajoute en installant une extension.</span></p>
       <p class="resume" id="lecteurResume"></p>
       <div>
-        <h4>Dans cette démo</h4>
+        <h4 data-i18n="lecteur.etapes">Dans cette démo</h4>
         <ul class="etapes" id="lecteurEtapes"></ul>
       </div>
       <div id="blocMots">
-        <h4>Les mots à connaître</h4>
+        <h4 data-i18n="lecteur.mots">Les mots à connaître</h4>
         <div class="mots" id="lecteurMots"></div>
       </div>
       <div>
         <div class="navigation">
-          <button class="btn btn-clair" id="btnPrec" type="button">← Précédente</button>
-          <button class="btn btn-fonce" id="btnSuiv" type="button">Suivante →</button>
+          <button class="btn btn-clair" id="btnPrec" type="button" data-i18n="prec">← Précédente</button>
+          <button class="btn btn-fonce" id="btnSuiv" type="button" data-i18n="suiv">Suivante →</button>
         </div>
         <p class="position" id="lecteurPosition"></p>
       </div>
@@ -570,10 +576,115 @@ dialog.lecteur::backdrop { background: rgba(20, 28, 66, .72); backdrop-filter: b
   const plugins = C.plugins || [];
   const parId = Object.fromEntries(demos.concat(plugins).map(d => [d.id, d]));
   const estPlugin = id => plugins.some(p => p.id === id);
-  const catLabel = Object.fromEntries(C.categories.map(c => [c.id, c.label]));
-  const lexique = Object.fromEntries((C.lexique || []).map(t => [t.mot, t.def]));
+  const catParId = Object.fromEntries(C.categories.map(c => [c.id, c]));
+  const catLabel = id => tr(catParId[id], "label") || id || "";
+  const lexique = Object.fromEntries((C.lexique || []).map(x => [x.mot, x]));
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  /* ---------- Langue FR / EN ----------
+     Le français est écrit directement dans la page et dans demos.js.
+     L'anglais : dictionnaire EN ci-dessous (textes fixes de la page, repérés par data-i18n)
+     et champs « _en » de demos.js (titre_en, resume_en…). Une traduction absente = le français s'affiche.
+     Choix mémorisé dans le navigateur ; liens directs index.html#en ou #fr. */
+  const CLE_LANGUE = "glpi-langue";
+  const langueDefaut = () => /^fr\b/i.test(navigator.language || "fr") ? "fr" : "en";
+  let langue = langueDefaut();
+  try { const l = localStorage.getItem(CLE_LANGUE); if (l === "fr" || l === "en") langue = l; } catch (e) {}
+  if (location.hash === "#en" || location.hash === "#fr") langue = location.hash.slice(1);
+  const EN = {
+    "titre": "GLPI interactive demos",
+    "marque.aria": "GLPI, back to top", "marque": "Interactive demos", "nav.aria": "Main navigation",
+    "nav.demos": "Demos", "nav.parcours": "Learning paths", "nav.lexique": "Glossary",
+    "aide": "How does it work?",
+    "surtitre": "A guided tour of GLPI",
+    "h1": 'Discover GLPI, <span class="surligne">step by step</span>',
+    "chapo": "Short interactive demos to understand how GLPI helps IT teams manage requests, equipment and users. No account, nothing to install: just click and follow the guide.",
+    "debuter": "Start the first demo", "choisir": "Choose a learning path",
+    "lienAide": "First visit? Take the guided tour of the demo space",
+    "faits.demos": "demos", "faits.min": "min each", "faits.install": "installation",
+    "mode.aria": "How it works",
+    "mode.1t": "Pick a topic", "mode.1p": "Each tile shows an everyday task in GLPI.",
+    "mode.2t": "Follow the glowing dots", "mode.2p": "Click the flashing areas to move forward in the demo.",
+    "mode.3t": "Go at your own pace", "mode.3p": "Go back or move on to the next demo whenever you like.",
+    "demos.h2": "All demos", "demos.p": "Filter by topic or search for a specific task.",
+    "puces.aria": "Filter by topic", "recherche.ph": "Search: ticket, user…", "recherche.aria": "Search for a demo",
+    "plugins.badge": "Plugins: not included in core GLPI",
+    "plugins.h2": "Go further with plugins",
+    "plugins.p": "The demos in this section don’t show features included in GLPI. They present <b>plugins</b>: extensions you install on top of GLPI to add new capabilities.",
+    "parcours.h2": "Where to start?",
+    "parcours.p": "Sequences of demos tailored to your role. The player’s “Next” button follows the order of the path.",
+    "lexique.h2": "GLPI words", "lexique.p": "The few terms you need to follow the demos without getting lost.",
+    "conquis.h2": "Convinced?",
+    "conquis.p": "Move from demo to practice: scan a QR code to try GLPI on your own instance, or to discover the plans for your organization.",
+    "essai.badge": "Free for 45 days", "essai.h3": "Try GLPI in the cloud",
+    "essai.p": "Create your own hosted GLPI instance and test it with your data, with nothing to install.",
+    "essai.alt": "QR code to sign up for the free GLPI Cloud trial", "scan": "Scan with your phone",
+    "tarifs.badge": "GLPI Network plans", "tarifs.h3": "Choose your plan",
+    "tarifs.p": "Compare the GLPI Network plans and find the one that fits your organization.",
+    "tarifs.alt": "QR code to the GLPI pricing page",
+    "nl.h2": "Keep up with what’s new in GLPI", "nl.p": "Get the GLPI newsletter to follow news about the software and miss nothing.",
+    "nl.li1": "New versions and features", "nl.li2": "New demos as soon as they’re online", "nl.li3": "Upcoming webinars and events",
+    "nl.h3": "Subscribe to the newsletter", "nl.lien": "Sign up for the newsletter ↗",
+    "pied": "GLPI, developed by Teclib’", "pied.revoir": "Back to the demos",
+    "plein.aria": "Show the demo in full screen", "plein.title": "Show the demo in full screen (Esc to go back)", "plein": "Full screen",
+    "fermer.aria": "Close the demo",
+    "lecteur.plugin": "<b>Plugin</b>: this feature is not included in core GLPI. It is added by installing an extension.",
+    "lecteur.etapes": "In this demo", "lecteur.mots": "Words to know",
+    "prec": "← Previous", "suiv": "Next →"
+  };
+  /* Textes produits par le script : [français, anglais]. {x} = valeur insérée. */
+  const TXT = {
+    toutes: ["Toutes", "All"],
+    aucun: ["Aucune démo ne correspond à « {q} ». Essayez « ticket » ou « utilisateur ».", "No demo matches “{q}”. Try “ticket” or “user”."],
+    bientot: ["Bientôt disponible", "Coming soon"],
+    plugin: ["Plugin", "Plugin"],
+    ouvrir: ["Ouvrir la démo : {t}", "Open the demo: {t}"],
+    ouvrirPlugin: ["Ouvrir la démo du plugin : {t}", "Open the plugin demo: {t}"],
+    dureeParcours: ["{n} démos · environ {m} min", "{n} demos · about {m} min"],
+    suivreParcours: ["Suivre ce parcours", "Follow this path"],
+    filParcours: ["Parcours « {t} »", "Path “{t}”"],
+    position: ["{i} sur {n}", "{i} of {n}"],
+    quitterPlein: ["Quitter le plein écran", "Exit full screen"],
+    quitterPleinAria: ["Quitter le plein écran (ou touche Échap)", "Exit full screen (or press Esc)"],
+    consigne: ["Cliquez sur les points lumineux pour avancer.", "Click the glowing dots to move forward."],
+    voirPlein: ["Voir en plein écran", "View in full screen"],
+    videTitre: ["Démo bientôt disponible", "Demo coming soon"],
+    videTexte: ["Cette démonstration est en cours de préparation. En attendant, découvrez les autres sujets.", "This demo is being prepared. In the meantime, explore the other topics."],
+    videSecours: ["Emplacement réservé : renseignez <code>arcade</code> pour « {id} » dans demos.js.", "Reserved slot: fill in <code>arcade</code> for “{id}” in demos.js."],
+    nlTitre: ["Formulaire d'inscription à la newsletter GLPI", "GLPI newsletter sign-up form"],
+    nlSous: ["L’inscription se fait sur le site officiel de GLPI. Désinscription possible à tout moment.", "You sign up on the official GLPI website. You can unsubscribe at any time."],
+    vbQuitter: ["Quitter la visite", "Exit the tour"],
+    vbAstuce: ["Cliquez sur l'élément en surbrillance", "Click the highlighted element"],
+    vbNum: ["Étape {i} sur {n}", "Step {i} of {n}"],
+    vbCommencer: ["Commencer →", "Start →"], vbTerminer: ["Terminer", "Finish"],
+    vbFaire: ["Le faire pour moi →", "Do it for me →"], vbSuivant: ["Suivant →", "Next →"],
+    raTitre: ["Vous êtes toujours là ?", "Are you still there?"],
+    raTexte: ["Sans action de votre part, l'espace démo revient à l'accueil pour le visiteur suivant.", "If you don’t do anything, the demo space will go back to the home page for the next visitor."],
+    raContinuer: ["Je continue", "I’m still here"], raAccueil: ["Revenir à l'accueil", "Back to home"]
+  };
+  const t = (k, v) => { const e = TXT[k]; let r = e ? (langue === "en" ? e[1] : e[0]) : k; if (v) for (const n in v) r = r.split("{" + n + "}").join(v[n]); return r; };
+  /* Champ traduit d'un objet de demos.js : obj.titre_en en anglais s'il est renseigné, sinon obj.titre */
+  const tr = (o, f) => { if (!o) return ""; const en = o[f + "_en"]; return langue === "en" && en != null && en !== "" && !(Array.isArray(en) && !en.length) ? en : o[f]; };
+  function appliquerTextesFixes() {
+    document.documentElement.lang = langue;
+    if (!document.documentElement.dataset.titreFr) document.documentElement.dataset.titreFr = document.title;
+    document.title = langue === "en" ? EN.titre : document.documentElement.dataset.titreFr;
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      if (el.dataset.fr == null) el.dataset.fr = el.innerHTML;
+      const en = EN[el.dataset.i18n];
+      el.innerHTML = langue === "en" && en ? en : el.dataset.fr;
+    });
+    document.querySelectorAll("[data-i18n-attr]").forEach(el => {
+      el.dataset.i18nAttr.split("|").forEach(paire => {
+        const [attr, cle] = paire.split(":"), memo = "fr" + attr.replace(/[^a-z]/gi, "");
+        if (el.dataset[memo] == null) el.dataset[memo] = el.getAttribute(attr) || "";
+        const en = EN[cle];
+        el.setAttribute(attr, langue === "en" && en ? en : el.dataset[memo]);
+      });
+    });
+    document.querySelectorAll("#langue [data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === langue)));
+  }
 
   /* Accepte un lien de partage, un lien demo.arcade.software, un code d'intégration ou l'identifiant seul */
   function idArcade(v) {
@@ -583,6 +694,8 @@ dialog.lecteur::backdrop { background: rgba(20, 28, 66, .72); backdrop-filter: b
     if (m) return m[1];
     return /^[A-Za-z0-9]{12,}$/.test(s) ? s : "";
   }
+  /* Arcade à jouer : la version anglaise (arcade_en) si le site est en anglais et qu'elle existe */
+  const arcadeDe = d => (langue === "en" && idArcade(d.arcade_en)) || idArcade(d.arcade);
 
   const ICO_PLUGIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></svg>';
   const ICO_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L8 4.64A1 1 0 0 0 6.5 5.5z"/></svg>';
@@ -590,7 +703,7 @@ dialog.lecteur::backdrop { background: rgba(20, 28, 66, .72); backdrop-filter: b
   /* Filtres */
   let filtre = "tout", requete = "";
   function renderPuces() {
-    const items = [{ id: "tout", label: "Toutes" }].concat(C.categories);
+    const items = [{ id: "tout", label: t("toutes") }].concat(C.categories.map(c => ({ id: c.id, label: tr(c, "label") })));
     $("puces").innerHTML = items.map(c => {
       const nb = c.id === "tout" ? demos.length : demos.filter(d => d.categorie === c.id).length;
       return '<button type="button" class="puce" data-cat="' + esc(c.id) + '" aria-pressed="' + (filtre === c.id) + '">' + esc(c.label) + '<span class="nb">' + nb + '</span></button>';
@@ -606,18 +719,18 @@ dialog.lecteur::backdrop { background: rgba(20, 28, 66, .72); backdrop-filter: b
   function renderTuiles() {
     const q = norm(requete);
     const liste = demos.filter(d => (filtre === "tout" || d.categorie === filtre) &&
-      (!q || norm([d.titre, d.resume, (d.mots || []).join(" "), catLabel[d.categorie] || ""].join(" ")).includes(q)));
-    if (!liste.length) { $("grille").innerHTML = '<div class="aucun">Aucune démo ne correspond à « ' + esc(requete) + ' ». Essayez « ticket » ou « utilisateur ».</div>'; return; }
+      (!q || norm([d.titre, d.titre_en, d.resume, d.resume_en, (d.mots || []).join(" "), (d.mots || []).map(m => lexique[m] && lexique[m].mot_en).join(" "), catLabel(d.categorie)].join(" ")).includes(q)));
+    if (!liste.length) { $("grille").innerHTML = '<div class="aucun">' + t("aucun", { q: esc(requete) }) + '</div>'; return; }
     $("grille").innerHTML = liste.map(d => tuileHTML(d, false)).join("");
   }
   function tuileHTML(d, plugin) {
-    const vide = !idArcade(d.arcade);
-    const etat = vide ? '<span class="etat etat-bientot">Bientôt disponible</span>' : "";
-    const tag = plugin ? '<span class="tag tag-plugin">' + ICO_PLUGIN + 'Plugin</span>' : '<span class="tag">' + esc(catLabel[d.categorie] || d.categorie) + '</span>';
-    return '<button type="button" class="tuile" data-id="' + esc(d.id) + '" data-vide="' + vide + '" aria-label="' + esc("Ouvrir la démo" + (plugin ? " du plugin" : "") + " : " + d.titre) + '">' +
+    const vide = !arcadeDe(d);
+    const etat = vide ? '<span class="etat etat-bientot">' + t("bientot") + '</span>' : "";
+    const tag = plugin ? '<span class="tag tag-plugin">' + ICO_PLUGIN + t("plugin") + '</span>' : '<span class="tag">' + esc(catLabel(d.categorie)) + '</span>';
+    return '<button type="button" class="tuile" data-id="' + esc(d.id) + '" data-vide="' + vide + '" aria-label="' + esc(t(plugin ? "ouvrirPlugin" : "ouvrir", { t: tr(d, "titre") })) + '">' +
       '<div class="tuile-visuel">' + etat + '<img src="' + esc(d.image) + '" alt=""><span class="lecture">' + ICO_PLAY + '</span></div>' +
       '<div class="tuile-corps"><div class="tuile-meta">' + tag + '<span>' + esc(d.duree || "") + '</span></div>' +
-      '<h3>' + esc(d.titre) + '</h3><p>' + esc(d.resume) + '</p></div></button>';
+      '<h3>' + esc(tr(d, "titre")) + '</h3><p>' + esc(tr(d, "resume")) + '</p></div></button>';
   }
   $("grille").addEventListener("click", e => { const t = e.target.closest(".tuile"); if (t) ouvrir(t.dataset.id, null); });
 
@@ -626,7 +739,7 @@ dialog.lecteur::backdrop { background: rgba(20, 28, 66, .72); backdrop-filter: b
     const ok = plugins.length > 0;
     $("plugins").hidden = !ok;
     $("navPlugins").hidden = !ok;
-    if (!ok) { const i = VISITE.findIndex(e => e.cible === ".plugins-intro"); if (i >= 0) VISITE.splice(i, 1); return; }
+    if (!ok) { retirerEtape(".plugins-intro"); return; }
     $("pluginsGrille").innerHTML = plugins.map(d => tuileHTML(d, true)).join("");
   }
   $("pluginsGrille").addEventListener("click", e => { const t = e.target.closest(".tuile"); if (t) ouvrir(t.dataset.id, null); });
@@ -636,10 +749,10 @@ dialog.lecteur::backdrop { background: rgba(20, 28, 66, .72); backdrop-filter: b
     $("parcoursGrille").innerHTML = (C.parcours || []).map((p, i) => {
       const ds = p.demos.map(id => parId[id]).filter(Boolean);
       const min = ds.reduce((a, d) => a + (parseInt(d.duree, 10) || 0), 0);
-      return '<article class="parcours"><h3>' + esc(p.titre) + '</h3><p class="pour">' + esc(p.pour) + '</p><ol>' +
-        ds.map(d => '<li>' + esc(d.titre) + '</li>').join("") +
-        '</ol><p class="duree-totale">' + ds.length + ' démos · environ ' + min + ' min</p>' +
-        '<button type="button" class="btn btn-fonce" data-parcours="' + i + '">' + ICO_PLAY + 'Suivre ce parcours</button></article>';
+      return '<article class="parcours"><h3>' + esc(tr(p, "titre")) + '</h3><p class="pour">' + esc(tr(p, "pour")) + '</p><ol>' +
+        ds.map(d => '<li>' + esc(tr(d, "titre")) + '</li>').join("") +
+        '</ol><p class="duree-totale">' + t("dureeParcours", { n: ds.length, m: min }) + '</p>' +
+        '<button type="button" class="btn btn-fonce" data-parcours="' + i + '">' + ICO_PLAY + t("suivreParcours") + '</button></article>';
     }).join("");
   }
   $("parcoursGrille").addEventListener("click", e => {
@@ -650,8 +763,10 @@ dialog.lecteur::backdrop { background: rgba(20, 28, 66, .72); backdrop-filter: b
 
   /* Lexique */
   function renderLexique() {
-    $("termes").innerHTML = (C.lexique || []).map(t =>
-      '<div class="terme" id="terme-' + norm(t.mot).replace(/[^a-z0-9]+/g, "-") + '"><dt>' + esc(t.mot) + '</dt><dd>' + esc(t.def) + '</dd></div>').join("");
+    /* l'id reste celui du mot français, pour que les liens #terme-… marchent dans les deux langues */
+    const liste = (C.lexique || []).slice().sort((a, b) => tr(a, "mot").localeCompare(tr(b, "mot"), langue));
+    $("termes").innerHTML = liste.map(x =>
+      '<div class="terme" id="terme-' + norm(x.mot).replace(/[^a-z0-9]+/g, "-") + '"><dt>' + esc(tr(x, "mot")) + '</dt><dd>' + esc(tr(x, "def")) + '</dd></div>').join("");
   }
 
   /* Lecteur */
@@ -664,28 +779,33 @@ dialog.lecteur::backdrop { background: rgba(20, 28, 66, .72); backdrop-filter: b
     if (parcours !== undefined) parcoursActif = parcours;
     courant = id;
     const seq = sequence(), pos = seq.indexOf(id);
-    const aid = idArcade(d.arcade);
-    $("lecteurTitre").textContent = d.titre;
-    $("lecteurFil").textContent = (parcoursActif != null ? "Parcours « " + C.parcours[parcoursActif].titre + " »" : (estPlugin(id) ? "Plugin" : catLabel[d.categorie] || "")) + " · " + (d.duree || "");
+    const aid = arcadeDe(d);
+    $("lecteurTitre").textContent = tr(d, "titre");
+    $("lecteurFil").textContent = (parcoursActif != null ? t("filParcours", { t: tr(C.parcours[parcoursActif], "titre") }) : (estPlugin(id) ? t("plugin") : catLabel(d.categorie))) + " · " + (d.duree || "");
     $("lecteurPlugin").hidden = !estPlugin(id);
-    $("lecteurResume").textContent = d.resume;
-    $("lecteurEtapes").innerHTML = (d.etapes || []).map(s => "<li>" + esc(s) + "</li>").join("");
+    $("lecteurResume").textContent = tr(d, "resume");
+    $("lecteurEtapes").innerHTML = (tr(d, "etapes") || []).map(s => "<li>" + esc(s) + "</li>").join("");
     const mots = (d.mots || []).filter(m => lexique[m]);
     $("blocMots").hidden = !mots.length;
-    $("lecteurMots").innerHTML = mots.map(m => '<div class="mot"><b>' + esc(m) + '</b>' + esc(lexique[m]) + '</div>').join("");
-    $("lecteurPosition").textContent = (pos + 1) + " sur " + seq.length;
+    $("lecteurMots").innerHTML = mots.map(m => '<div class="mot"><b>' + esc(tr(lexique[m], "mot")) + '</b>' + esc(tr(lexique[m], "def")) + '</div>').join("");
+    $("lecteurPosition").textContent = t("position", { i: pos + 1, n: seq.length });
     $("btnPrec").disabled = pos <= 0;
     $("btnSuiv").disabled = pos >= seq.length - 1;
 
     const cadre = $("cadre");
     cadre.style.setProperty("--ratio", d.ratio || "56.25%");
     if (aid) {
-      cadre.innerHTML = '<iframe src="https://demo.arcade.software/' + aid + '?embed&embed_mobile=tab&embed_desktop=inline&show_copy_link=true" title="' + esc(d.titre) + '" loading="lazy" allowfullscreen allow="clipboard-write; fullscreen"></iframe>' +
-        '<button type="button" class="btn-quitter-plein" data-plein aria-label="Quitter le plein écran (ou touche Échap)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>Quitter le plein écran</button>';
-      $("secours").innerHTML = '<span>Cliquez sur les points lumineux pour avancer.<button type="button" class="lien-plein" data-plein><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Voir en plein écran</button></span>';
+      const deja = cadre.dataset.aid === aid && cadre.querySelector("iframe");  /* même démo (changement de langue) : on ne la recharge pas */
+      if (!deja) cadre.innerHTML = '<iframe src="https://demo.arcade.software/' + aid + '?embed&embed_mobile=tab&embed_desktop=inline&show_copy_link=true" title="' + esc(tr(d, "titre")) + '" loading="lazy" allowfullscreen allow="clipboard-write; fullscreen"></iframe>' +
+        '<button type="button" class="btn-quitter-plein" data-plein><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg><span></span></button>';
+      cadre.dataset.aid = aid;
+      const q = cadre.querySelector(".btn-quitter-plein");
+      q.setAttribute("aria-label", t("quitterPleinAria")); q.querySelector("span").textContent = t("quitterPlein");
+      $("secours").innerHTML = '<span>' + t("consigne") + '<button type="button" class="lien-plein" data-plein><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>' + t("voirPlein") + '</button></span>';
     } else {
-      cadre.innerHTML = '<div class="emplacement-vide"><div><img src="' + esc(d.image) + '" alt=""><h3>Démo bientôt disponible</h3><p>Cette démonstration est en cours de préparation. En attendant, découvrez les autres sujets.</p></div></div>';
-      $("secours").innerHTML = '<span>Emplacement réservé : renseignez <code>arcade</code> pour « ' + esc(d.id) + ' » dans demos.js.</span>';
+      cadre.dataset.aid = "";
+      cadre.innerHTML = '<div class="emplacement-vide"><div><img src="' + esc(d.image) + '" alt=""><h3>' + t("videTitre") + '</h3><p>' + t("videTexte") + '</p></div></div>';
+      $("secours").innerHTML = '<span>' + t("videSecours", { id: esc(d.id) }) + '</span>';
     }
     $("btnPleinEcran").disabled = !aid;
     if (!dlg.open) dlg.showModal();
@@ -712,7 +832,7 @@ dialog.lecteur::backdrop { background: rgba(20, 28, 66, .72); backdrop-filter: b
   $("secours").addEventListener("click", e => { if (e.target.closest("[data-plein]")) basculerPleinEcran(); });
   $("cadre").addEventListener("click", e => { if (e.target.closest("[data-plein]")) basculerPleinEcran(); });
   dlg.addEventListener("close", () => {
-    $("cadre").innerHTML = ""; courant = null; parcoursActif = null;
+    $("cadre").innerHTML = ""; $("cadre").dataset.aid = ""; courant = null; parcoursActif = null;
     if (location.hash.startsWith("#demo-")) history.replaceState(null, "", location.pathname + location.search);
   });
   dlg.addEventListener("click", e => { if (e.target === dlg) fermer(); });
@@ -721,7 +841,7 @@ dialog.lecteur::backdrop { background: rgba(20, 28, 66, .72); backdrop-filter: b
   $("btnPrec").addEventListener("click", () => decaler(-1));
   $("btnSuiv").addEventListener("click", () => decaler(1));
   $("btnDebuter").addEventListener("click", () => {
-    const d = demos.find(x => idArcade(x.arcade)) || demos[0];
+    const d = demos.find(x => arcadeDe(x)) || demos[0];
     if (d) ouvrir(d.id, null);
   });
 
@@ -738,10 +858,11 @@ dialog.lecteur::backdrop { background: rgba(20, 28, 66, .72); backdrop-filter: b
       carte.hidden = !ok;
       if (!ok) return;
       une = true;
-      carte.querySelector(".qr img").src = c.qr;
+      /* en anglais : QR code anglais (qr_en) s'il existe */
+      carte.querySelector(".qr img").src = (langue === "en" && /^https:\/\//.test(String(c.lien_en || "")) && c.qr_en) || c.qr;
     });
     $("conquis").hidden = !une;
-    if (!une) { const i = VISITE.findIndex(e => e.cible === ".conquis-cartes"); if (i >= 0) VISITE.splice(i, 1); }
+    if (!une) retirerEtape(".conquis-cartes");
   }
   function renderNewsletter() {
     const nl = C.newsletter || {};
@@ -755,7 +876,7 @@ dialog.lecteur::backdrop { background: rgba(20, 28, 66, .72); backdrop-filter: b
     if (avecIframe) {
       const f = document.createElement("iframe");
       f.src = src;
-      f.title = "Formulaire d'inscription à la newsletter GLPI";
+      f.title = t("nlTitre");
       f.setAttribute("scrolling", "no");
       f.loading = "lazy";
       $("nlFormulaire").replaceChildren(f);
@@ -770,10 +891,9 @@ dialog.lecteur::backdrop { background: rgba(20, 28, 66, .72); backdrop-filter: b
     } else if (avecLien) {
       $("nlLien").href = lien;
       $("nlLien").hidden = false;
-      $("nlSous").textContent = "L’inscription se fait sur le site officiel de GLPI. Désinscription possible à tout moment.";
+      $("nlSous").textContent = t("nlSous");
     } else {
-      const i = VISITE.findIndex(e => e.cible === ".newsletter-carte");
-      if (i >= 0) VISITE.splice(i, 1);
+      retirerEtape(".newsletter-carte");
     }
   }
 
@@ -782,38 +902,41 @@ dialog.lecteur::backdrop { background: rgba(20, 28, 66, .72); backdrop-filter: b
      lieu : "page" (lecteur fermé), "lecteur" (une démo ouverte), "lecteur-parcours"
      clic : true = l'étape avance quand on clique sur l'élément mis en lumière.
      titreMobile : titre utilisé sur petit écran (le lecteur y est empilé).
+     titre_en, texte_en, titreMobile_en : version anglaise.
      Modifiez les textes ici. */
-  const demoVisite = () => (demos.find(x => idArcade(x.arcade)) || demos[0] || {}).id;
+  const demoVisite = () => (demos.find(x => arcadeDe(x)) || demos[0] || {}).id;
+  const retirerEtape = cible => { const i = VISITE.findIndex(e => e.cible === cible); if (i >= 0) VISITE.splice(i, 1); };
+  const titreParcours0 = () => esc(tr((C.parcours && C.parcours[0]) || {}, "titre") || "");
   const VISITE = [
-    { lieu: "page", titre: "Bienvenue dans l'espace démo GLPI",
+    { lieu: "page", titre: "Bienvenue dans l'espace démo GLPI", titre_en: "Welcome to the GLPI demo space", texte_en: "Here you discover GLPI by using it, with no account and nothing to install. Follow this short tour: we’ll show you where to click.",
       texte: "Ici, vous découvrez GLPI en le manipulant, sans compte ni installation. Suivez cette courte visite : on vous montre où cliquer." },
-    { lieu: "page", cible: ".outils", titre: "Trouvez une démo",
+    { lieu: "page", cible: ".outils", titre: "Trouvez une démo", titre_en: "Find a demo", texte_en: "Filter the demos by topic with these buttons, or type a word in the search box, for example “ticket”.",
       texte: "Filtrez les démos par thème avec ces boutons, ou tapez un mot dans la recherche, par exemple « ticket »." },
     { lieu: "page", cible: () => document.querySelector('.tuile[data-id="' + demoVisite() + '"]') || document.querySelector(".tuile"), clic: true,
-      titre: "Lancez une démo", texte: "Chaque tuile est une démo. Cliquez sur celle-ci pour l'ouvrir." },
-    { lieu: "lecteur", cible: "#cadre", titre: "À gauche, la démo", titreMobile: "En haut, la démo",
+      titre: "Lancez une démo", titre_en: "Start a demo", texte_en: "Each tile is a demo. Click this one to open it.", texte: "Chaque tuile est une démo. Cliquez sur celle-ci pour l'ouvrir." },
+    { lieu: "lecteur", cible: "#cadre", titre: "À gauche, la démo", titreMobile: "En haut, la démo", titre_en: "On the left, the demo", titreMobile_en: "At the top, the demo", texte_en: "The demo reproduces the GLPI screen. Click the flashing glowing dots to move forward, step by step.",
       texte: "La démo reproduit l'écran de GLPI. Cliquez sur les points lumineux qui clignotent pour avancer, étape par étape." },
-    { lieu: "lecteur", cible: "#btnPleinEcran", titre: "Mettez la démo en plein écran",
+    { lieu: "lecteur", cible: "#btnPleinEcran", titre: "Mettez la démo en plein écran", titre_en: "Put the demo in full screen", texte_en: "Click here to enlarge the demo to the whole screen. To go back, press <kbd>Esc</kbd> or click this button again.",
       texte: "Cliquez ici pour agrandir la démo à tout l'écran. Pour revenir, appuyez sur <kbd>Échap</kbd> ou cliquez à nouveau sur ce bouton." },
-    { lieu: "lecteur", cible: ".panneau", titre: "À droite, les infos de la démo", titreMobile: "Sous la démo, ses infos",
+    { lieu: "lecteur", cible: ".panneau", titre: "À droite, les infos de la démo", titreMobile: "Sous la démo, ses infos", titre_en: "On the right, the demo details", titreMobile_en: "Below the demo, its details", texte_en: "A summary, what you’re about to see, and the GLPI words to know so you don’t get lost.",
       texte: "Un résumé, ce que vous allez voir, et les mots de GLPI à connaître pour suivre sans vous perdre." },
-    { lieu: "lecteur", cible: ".navigation", titre: "Passez à la démo suivante",
+    { lieu: "lecteur", cible: ".navigation", titre: "Passez à la démo suivante", titre_en: "Move on to the next demo", texte_en: "When you’re done, continue with the next demo or go back to the previous one.",
       texte: "Quand vous avez terminé, enchaînez avec la démo suivante ou revenez à la précédente." },
-    { lieu: "page", cible: ".plugins-intro", titre: "Les plugins",
+    { lieu: "page", cible: ".plugins-intro", titre: "Les plugins", titre_en: "Plugins", texte_en: "This section presents plugins: extensions you install on top of GLPI. They are not features included by default.",
       texte: "Cet encart présente des plugins : des extensions à installer en plus de GLPI. Ce ne sont pas des fonctions incluses de base." },
-    { lieu: "page", cible: ".parcours-grille", titre: "Les parcours",
+    { lieu: "page", cible: ".parcours-grille", titre: "Les parcours", titre_en: "Learning paths", texte_en: "A learning path chains several demos in an order designed for your role: discovering GLPI, running the service desk or administering the platform.",
       texte: "Un parcours enchaîne plusieurs démos dans un ordre pensé pour votre rôle : découvrir GLPI, organiser le support ou administrer la plateforme." },
-    { lieu: "page", cible: '[data-parcours="0"]', clic: true, titre: "Commencez un parcours",
-      texte: "Cliquez ici pour lancer le parcours « " + esc((C.parcours && C.parcours[0] || {}).titre || "") + " »." },
-    { lieu: "lecteur-parcours", cible: ".lecteur-haut .titres", titre: "Vous êtes dans un parcours",
+    { lieu: "page", cible: '[data-parcours="0"]', clic: true, titre: "Commencez un parcours", titre_en: "Start a learning path", texte_en: () => "Click here to start the path “" + titreParcours0() + "”.",
+      texte: () => "Cliquez ici pour lancer le parcours « " + titreParcours0() + " »." },
+    { lieu: "lecteur-parcours", cible: ".lecteur-haut .titres", titre: "Vous êtes dans un parcours", titre_en: "You’re in a learning path", texte_en: "The name of the path is shown here. The “Next” button follows the planned order, and you can see where you are below the buttons.",
       texte: "Le nom du parcours s'affiche ici. Le bouton « Suivante » respecte l'ordre prévu, et vous voyez où vous en êtes sous les boutons." },
-    { lieu: "page", cible: "#termes", titre: "Le vocabulaire de GLPI",
+    { lieu: "page", cible: "#termes", titre: "Le vocabulaire de GLPI", titre_en: "GLPI vocabulary", texte_en: "Ticket, entity, profile… The glossary explains GLPI’s own words in plain language.",
       texte: "Ticket, entité, profil… Le lexique explique simplement les mots propres à GLPI." },
-    { lieu: "page", cible: ".conquis-cartes", titre: "Envie d'aller plus loin ?",
+    { lieu: "page", cible: ".conquis-cartes", titre: "Envie d'aller plus loin ?", titre_en: "Want to go further?", texte_en: "Try GLPI free for 45 days on your own cloud instance, or discover the plans. Scan the QR code with your phone: the page opens right on it.",
       texte: "Testez GLPI gratuitement pendant 45 jours sur votre propre instance cloud, ou découvrez les offres. Scannez le QR code avec votre téléphone : la page s'ouvre directement dessus." },
-    { lieu: "page", cible: ".newsletter-carte", titre: "Restez en contact",
+    { lieu: "page", cible: ".newsletter-carte", titre: "Restez en contact", titre_en: "Stay in touch", texte_en: "Sign up for the newsletter to hear about new demos, new versions and webinars.",
       texte: "Inscrivez-vous à la newsletter pour être prévenu des nouvelles démos, des nouvelles versions et des webinars." },
-    { lieu: "page", cible: "#btnAide", titre: "Revoir la visite",
+    { lieu: "page", cible: "#btnAide", titre: "Revoir la visite", titre_en: "Replay the tour", texte_en: "You can restart this tour at any time with this button. Enjoy exploring!",
       texte: "Vous pouvez relancer cette visite à tout moment avec ce bouton. Bonne découverte !" }
   ];
   const reduit = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -823,8 +946,8 @@ dialog.lecteur::backdrop { background: rgba(20, 28, 66, .72); backdrop-filter: b
     vCalque.className = "visite-calque";
     vCalque.innerHTML = '<div class="visite-voile"></div><div class="visite-spot" hidden></div>' +
       '<div class="visite-bulle" role="dialog" aria-live="polite" aria-labelledby="vbTitre">' +
-      '<div class="vb-haut"><span class="vb-num"></span><button type="button" class="vb-quitter">Quitter la visite</button></div>' +
-      '<h3 id="vbTitre"></h3><p class="vb-texte"></p><div class="vb-astuce" hidden><i></i>Cliquez sur l\'élément en surbrillance</div>' +
+      '<div class="vb-haut"><span class="vb-num"></span><button type="button" class="vb-quitter"></button></div>' +
+      '<h3 id="vbTitre"></h3><p class="vb-texte"></p><div class="vb-astuce" hidden><i></i><span></span></div>' +
       '<div class="vb-bas"><div class="vb-progres"><i></i></div><div class="vb-boutons"><button type="button" class="btn btn-clair vb-prec">←</button><button type="button" class="btn btn-fonce vb-suiv">Suivant →</button></div></div></div>';
     vCalque.querySelector(".vb-quitter").addEventListener("click", terminerVisite);
     vCalque.querySelector(".vb-prec").addEventListener("click", () => allerEtape(vIndex - 1));
@@ -863,13 +986,16 @@ dialog.lecteur::backdrop { background: rgba(20, 28, 66, .72); backdrop-filter: b
       if (e.clic) vCible.addEventListener("click", surClicCible);
     }
     const q = sel => vCalque.querySelector(sel);
-    q(".vb-num").textContent = "Étape " + (i + 1) + " sur " + VISITE.length;
-    q("#vbTitre").textContent = (innerWidth <= 900 && e.titreMobile) || e.titre;
-    q(".vb-texte").innerHTML = e.texte;
+    const val = f => { const v = tr(e, f); return typeof v === "function" ? v() : v; };
+    q(".vb-quitter").textContent = t("vbQuitter");
+    q(".vb-astuce span").textContent = t("vbAstuce");
+    q(".vb-num").textContent = t("vbNum", { i: i + 1, n: VISITE.length });
+    q("#vbTitre").textContent = (innerWidth <= 900 && val("titreMobile")) || val("titre");
+    q(".vb-texte").innerHTML = val("texte");
     q(".vb-astuce").hidden = !e.clic;
     q(".vb-progres i").style.width = ((i + 1) / VISITE.length * 100) + "%";
     q(".vb-prec").hidden = i === 0;
-    q(".vb-suiv").textContent = i === 0 ? "Commencer →" : i === VISITE.length - 1 ? "Terminer" : e.clic ? "Le faire pour moi →" : "Suivant →";
+    q(".vb-suiv").textContent = t(i === 0 ? "vbCommencer" : i === VISITE.length - 1 ? "vbTerminer" : e.clic ? "vbFaire" : "vbSuivant");
     q(".visite-voile").style.opacity = vCible ? "0" : "1";
     q(".visite-spot").hidden = !vCible;
     q(".vb-suiv").focus({ preventScroll: true });
@@ -949,7 +1075,9 @@ dialog.lecteur::backdrop { background: rgba(20, 28, 66, .72); backdrop-filter: b
     if (dlg.open) fermer();
     else if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
     filtre = "tout"; requete = ""; $("champRecherche").value = "";
-    renderPuces(); renderTuiles();
+    /* le visiteur suivant retrouve la langue par défaut du navigateur */
+    try { localStorage.removeItem(CLE_LANGUE); } catch (e) {}
+    if (langue !== langueDefaut()) changerLangue(langueDefaut(), false); else { renderPuces(); renderTuiles(); }
     if (location.hash) history.replaceState(null, "", location.pathname + location.search);
     window.scrollTo({ top: 0, behavior: "instant" });
     /* le visiteur suivant revoit le bouton « Comment ça fonctionne ? » s'agiter */
@@ -962,10 +1090,10 @@ dialog.lecteur::backdrop { background: rgba(20, 28, 66, .72); backdrop-filter: b
     rCalque = document.createElement("div");
     rCalque.className = "retour-calque";
     rCalque.innerHTML = '<div class="retour-carte" role="alertdialog" aria-labelledby="raTitre" aria-describedby="raTexte">' +
-      '<div class="retour-compte"><span></span></div><h2 id="raTitre">Vous êtes toujours là ?</h2>' +
-      '<p id="raTexte">Sans action de votre part, l\'espace démo revient à l\'accueil pour le visiteur suivant.</p>' +
-      '<div class="retour-boutons"><button type="button" class="btn btn-jaune" data-ra="continuer">Je continue</button>' +
-      '<button type="button" class="btn btn-clair" data-ra="accueil">Revenir à l\'accueil</button></div></div>';
+      '<div class="retour-compte"><span></span></div><h2 id="raTitre"></h2><p id="raTexte"></p>' +
+      '<div class="retour-boutons"><button type="button" class="btn btn-jaune" data-ra="continuer"></button>' +
+      '<button type="button" class="btn btn-clair" data-ra="accueil"></button></div></div>';
+    textesAvertissement();
     rCalque.addEventListener("click", e => {
       const b = e.target.closest("[data-ra]");
       if (b && b.dataset.ra === "accueil") remiseAZero(); else continuer();
@@ -974,6 +1102,13 @@ dialog.lecteur::backdrop { background: rgba(20, 28, 66, .72); backdrop-filter: b
     (dlg.open ? dlg : document.body).appendChild(rCalque);  /* dans la fenêtre de démo si elle est ouverte, pour rester au-dessus */
     rCalque.querySelector("[data-ra=continuer]").focus({ preventScroll: true });
     majCompte();
+  }
+  function textesAvertissement() {
+    if (!rCalque) return;
+    rCalque.querySelector("#raTitre").textContent = t("raTitre");
+    rCalque.querySelector("#raTexte").textContent = t("raTexte");
+    rCalque.querySelector("[data-ra=continuer]").textContent = t("raContinuer");
+    rCalque.querySelector("[data-ra=accueil]").textContent = t("raAccueil");
   }
   function continuer() { fermerAvertissement(); derniereAction = Date.now(); }
   function fermerAvertissement() { if (rCalque) { rCalque.remove(); rCalque = null; } }
@@ -1018,13 +1153,28 @@ dialog.lecteur::backdrop { background: rgba(20, 28, 66, .72); backdrop-filter: b
   /* Lien direct : …/index.html#demo-affecter-profil-groupe */
   function routeHash() {
     const h = location.hash;
-    if (h === "#aide") lancerVisite();
+    if (h === "#en" || h === "#fr") { changerLangue(h.slice(1), true); history.replaceState(null, "", location.pathname + location.search); }
+    else if (h === "#aide") lancerVisite();
     else if (h.startsWith("#demo-")) ouvrir(h.slice(6), null);
     else if (h.startsWith("#terme-")) { const t = document.querySelector(h); if (t) { t.classList.add("eclaire"); setTimeout(() => t.classList.remove("eclaire"), 2200); } }
   }
   window.addEventListener("hashchange", routeHash);
 
+  /* Changement de langue : tout est réécrit ; une démo ouverte reste ouverte, la visite reste à la même étape */
+  function changerLangue(l, memoriser) {
+    if (l !== "fr" && l !== "en") return;
+    langue = l;
+    if (memoriser) { try { localStorage.setItem(CLE_LANGUE, l); } catch (e) {} }
+    appliquerTextesFixes();
+    renderPuces(); renderLexique(); renderTuiles(); renderPlugins(); renderParcours(); renderConquis();
+    if (dlg.open && courant) ouvrir(courant);
+    if (vIndex >= 0) allerEtape(vIndex);
+    textesAvertissement();
+  }
+  $("langue").addEventListener("click", e => { const b = e.target.closest("[data-lang]"); if (b) changerLangue(b.dataset.lang, true); });
+
   $("nbDemos").textContent = demos.length + plugins.length;
+  appliquerTextesFixes();
   renderPuces(); renderLexique(); renderTuiles(); renderPlugins(); renderParcours(); renderConquis(); renderNewsletter(); routeHash();
 })();
 </script>

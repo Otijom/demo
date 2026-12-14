@@ -93,6 +93,17 @@ Les durées se règlent dans `demos.js`, rubrique `retourAccueil` (en secondes).
 
 Bon à savoir : les clics faits à l'intérieur d'une démo Arcade sont bien comptés comme des actions. Un visiteur qui lit longtemps une étape sans cliquer ni bouger la souris verra le compte à rebours, et un clic suffit pour continuer.
 
+## Version anglaise (sélecteur FR / EN)
+
+Un sélecteur **FR / EN** se trouve en haut à droite, à côté de « Comment ça fonctionne ? ». Le site s'ouvre dans la langue du navigateur (français si le navigateur est en français, anglais sinon) ; le choix du visiteur est ensuite mémorisé. Lors d'un retour automatique à l'accueil, le site reprend la langue par défaut pour le visiteur suivant.
+
+- **Contenu des démos** (`demos.js`) : chaque texte a sa version anglaise juste en dessous, avec `_en` à la fin du nom : `titre_en`, `resume_en`, `etapes_en` pour les tuiles et les plugins, `label_en` pour les catégories, `titre_en` et `pour_en` pour les parcours, `mot_en` et `def_en` pour le lexique. Un champ `_en` vide ou absent : le texte français s'affiche.
+- **Arcade en anglais** : si vous enregistrez une version anglaise d'une démo, collez son lien dans `arcade_en`. Vide : l'Arcade française est jouée aussi en anglais.
+- **Lexique** : ne traduisez pas `mot` (c'est la référence utilisée dans les `mots` des démos), traduisez `mot_en`.
+- **Textes fixes de la page** (titres, boutons…) : en français dans `index.html` ; en anglais dans le dictionnaire `EN` au début du script (repérés par `data-i18n="…"` dans la page). Les textes produits par le script (visite guidée, compte à rebours…) sont dans `TXT`, sous la forme `[français, anglais]`, et les étapes de la visite dans `VISITE` (`titre_en`, `texte_en`).
+- **Tarifs** : en anglais, le QR code mène à la page des tarifs en anglais (`conquis.tarifs.lien_en` et `qr_en`, fichier `assets/qr/tarifs-en.svg`).
+- **Liens directs** : `index.html#en` ouvre le site en anglais, `index.html#fr` en français.
+
 ## Lien direct vers une démo
 
 `https://votre-site/index.html#demo-affecter-profil-groupe` ouvre directement le lecteur sur cette démo (pratique dans un mail ou une présentation).

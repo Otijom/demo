@@ -23,6 +23,7 @@ Portail statique de démos interactives GLPI (tuiles Arcade), pour un public qui
 ## Contenu (`demos.js`)
 
 - **Tuile** : `id` (minuscules, tirets, sans accent ; sert aussi de lien direct `#demo-<id>`), `arcade` (lien de partage Arcade ; vide = « Bientôt disponible »), `titre`, `categorie`, `duree`, `image`, `resume`, `etapes`, `mots`, `ratio` (optionnel).
+- **Bilingue FR / EN** : chaque champ de texte a sa version anglaise `<champ>_en` (tuiles et plugins : `titre_en`, `resume_en`, `etapes_en`, `arcade_en` facultatif ; catégories `label_en` ; parcours `titre_en`, `pour_en` ; lexique `mot_en`, `def_en`, `mot` restant la clé française ; `conquis.tarifs.lien_en`/`qr_en`). **Tout texte ajouté ou modifié en français doit l'être aussi en anglais.** Côté page : textes fixes marqués `data-i18n` / `data-i18n-attr` (français dans le HTML, anglais dans le dictionnaire `EN`), textes du script dans `TXT` (`[fr, en]`), visite guidée `titre_en` / `texte_en` dans `VISITE`. Fonctions `t(clé)` et `tr(objet, champ)`, `changerLangue()`.
 - **Cohérence à vérifier après chaque changement** :
   - chaque `id` cité dans `parcours[].demos` existe dans `demos` ;
   - chaque mot de `mots` existe dans `lexique` ;
@@ -56,6 +57,7 @@ Portail statique de démos interactives GLPI (tuiles Arcade), pour un public qui
 - Phrases courtes, voix active, vocabulaire du visiteur (« ticket » expliqué dans le lexique, pas d'acronymes non expliqués).
 - Les étapes d'une tuile décrivent ce que montre réellement l'Arcade : demander à l'utilisateur en cas de doute.
 - Typographie française : apostrophe `’` et guillemets « » dans le texte affiché.
+- Version anglaise : anglais simple et naturel, termes de l’interface anglaise de GLPI (Ticket, Asset, Entity, Profile, Group, Knowledge base, Dashboard, GLPI Agent), apostrophe `’` et guillemets “ ”.
 
 ## Vérifier
 
