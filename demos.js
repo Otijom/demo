@@ -1,4 +1,4 @@
-/* =====================================================================
+*/* =====================================================================
    GLPI — Démos interactives : FICHIER DE CONFIGURATION
    ---------------------------------------------------------------------
    C'est le SEUL fichier à modifier pour ajouter, retirer ou réordonner
@@ -83,7 +83,7 @@ window.GLPI_DEMOS = {
     {
       id: "traiter-ticket",
       arcade: "https://app.arcade.software/share/ecdCDZQl4ofNXPdpi5Mp",
-      arcade_en: "",
+      arcade_en: "https://app.arcade.software/share/4QxUctSbUOGDRtqwikAz",
       titre: "Prendre en charge et résoudre un ticket",
       titre_en: "Take charge of and solve a ticket",
       categorie: "assistance",
@@ -98,7 +98,7 @@ window.GLPI_DEMOS = {
     {
       id: "base-connaissances",
       arcade: "https://app.arcade.software/share/RCBZMrEG6mMO5I1HK0lW",
-      arcade_en: "",
+      arcade_en: "https://app.arcade.software/share/ok9GBQc4wKfbQ7n7W2b5",
       titre: "Partager une procédure dans la base de connaissances",
       titre_en: "Share a procedure in the knowledge base",
       categorie: "assistance",
@@ -113,7 +113,7 @@ window.GLPI_DEMOS = {
     {
       id: "formulaires",
       arcade: "https://app.arcade.software/share/mJ3kIHE9KLVweSMofFEl",
-      arcade_en: "",
+      arcade_en: "https://app.arcade.software/share/8Ex6GACEGwDO1BF0tjTe",
       titre: "Guider les demandes avec un formulaire",
       titre_en: "Guide requests with a form",
       categorie: "assistance",
@@ -143,7 +143,7 @@ window.GLPI_DEMOS = {
     {
       id: "inventaire-reseau",
       arcade: "https://app.arcade.software/share/dTRpHD3W5zET1I6cBuu9",
-      arcade_en: "",
+      arcade_en: "https://app.arcade.software/share/Zaj2zNXWd2U40ng4nwID",
       titre: "Inventorier les matériels réseau avec GLPI Inventory",
       titre_en: "Inventory network devices with GLPI Inventory",
       categorie: "parc",
@@ -158,7 +158,7 @@ window.GLPI_DEMOS = {
     {
       id: "inventaire-automatique",
       arcade: "https://app.arcade.software/share/fFwpGkVio4s4nDvqvATT",
-      arcade_en: "",
+      arcade_en: "https://app.arcade.software/share/xg8sPp5DF09HprA0UafJ",
       titre: "Automatiser l'inventaire avec l'agent GLPI",
       titre_en: "Automate inventory with the GLPI Agent",
       categorie: "parc",
@@ -173,7 +173,7 @@ window.GLPI_DEMOS = {
     {
       id: "creer-utilisateur",
       arcade: "https://app.arcade.software/share/IAOrl9BokC0iSKanXfer",
-      arcade_en: "",
+      arcade_en: "https://app.arcade.software/share/KTSBDje2exCWX1tphEMl",
       titre: "Créer un utilisateur",
       titre_en: "Create a user",
       categorie: "administration",
@@ -188,7 +188,7 @@ window.GLPI_DEMOS = {
     {
       id: "affecter-profil-groupe",
       arcade: "https://app.arcade.software/share/Z44FPk9y8lMZ6tIbc7Pf",
-      arcade_en: "",
+      arcade_en: "https://app.arcade.software/share/oJvEAUX9gi3wHE1asNgl",
       titre: "Affecter un profil à un groupe",
       titre_en: "Assign a profile to a group",
       categorie: "administration",
@@ -203,7 +203,7 @@ window.GLPI_DEMOS = {
     {
       id: "entites",
       arcade: "https://app.arcade.software/share/xfJPJo6FiPMFBgnInxej",
-      arcade_en: "",
+      arcade_en: "https://app.arcade.software/share/08OLXnWKegNr4vlX0FDC",
       titre: "Organiser GLPI en entités",
       titre_en: "Organize GLPI into entities",
       categorie: "administration",
@@ -218,7 +218,7 @@ window.GLPI_DEMOS = {
     {
       id: "tableau-de-bord",
       arcade: "https://app.arcade.software/share/7mBeyFvMEfGgDKgQOv1Z",
-      arcade_en: "",
+      arcade_en: "https://app.arcade.software/share/mp53j7jg2Mi2dtPFILOh",
       titre: "Piloter l'activité avec les tableaux de bord",
       titre_en: "Monitor activity with dashboards",
       categorie: "premiers-pas",
@@ -240,7 +240,7 @@ window.GLPI_DEMOS = {
     {
       id: "plugin-glpi-ai",
       arcade: "https://app.arcade.software/share/y5rJcEhw2VjLoHbhJz4M",
-      arcade_en: "",
+      arcade_en: "https://app.arcade.software/share/UgR0DnjZHmRdhTPzAIVt",
       titre: "Un agent pour vous épauler avec GLPI AI",
       titre_en: "Get help from an AI agent with GLPI AI",
       duree: "2 min",
@@ -268,7 +268,7 @@ window.GLPI_DEMOS = {
     {
       id: "plugin-cancel-send",
       arcade: "https://app.arcade.software/share/c8FEl68J3J09ETRqRhwY",
-      arcade_en: "",
+      arcade_en: "https://app.arcade.software/share/MCDN1W8UYvB6di0EwLgn",
       titre: "Annuler un message parti à la mauvaise personne avec Cancel Send",
       titre_en: "Cancel a message sent to the wrong person with Cancel Send",
       duree: "1 min",
